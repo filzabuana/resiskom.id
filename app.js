@@ -1,5 +1,9 @@
 const SUMMARY_URL =
   "https://raw.githubusercontent.com/filzabuana/upptime/main/history/summary.json";
+const LAST_UPDATED_URL =
+  "https://raw.githubusercontent.com/filzabuana/upptime/main/history/last-updated.json";
+const COMMIT_URL =
+  "https://api.github.com/repos/filzabuana/upptime/commits?path=history/summary.json&per_page=1";
 const AUTO_REFRESH_MS = 60_000;
 const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -52,6 +56,7 @@ const elements = {
 
 let currentHealthState = "loading";
 let signalWidgets = [];
+let lastSummaryRaw = null;
 
 function normalizeStatus(status) {
   const value = String(status || "").toLowerCase();
@@ -280,8 +285,38 @@ function updateSummary(sites) {
     elements.overallPill.classList.add("is-down");
     elements.overallText.textContent = `${downCount} LAYANAN GANGGUAN`;
   }
+}
 
-  elements.lastUpdated.textContent = formatDateTime();
+async function fetchUpptimeTimestamp() {
+  try {
+    const res = await fetch(`${LAST_UPDATED_URL}?t=${Date.now()}`, {
+      cache: "no-store",
+    });
+    if (res.ok) {
+      const payload = await res.json();
+      if (payload?.updatedAt) {
+        elements.lastUpdated.textContent = formatDateTime(new Date(payload.updatedAt));
+        return;
+      }
+    }
+
+    const commitRes = await fetch(COMMIT_URL, {
+      headers: { Accept: "application/vnd.github+json" },
+    });
+    if (!commitRes.ok) {
+      throw new Error(`HTTP ${commitRes.status}`);
+    }
+
+    const commits = await commitRes.json();
+    const isoDate = commits?.[0]?.commit?.committer?.date;
+    if (isoDate) {
+      elements.lastUpdated.textContent = formatDateTime(new Date(isoDate));
+    }
+  } catch {
+    if (elements.lastUpdated.textContent === "Menghubungkan...") {
+      elements.lastUpdated.textContent = "Tidak tersedia";
+    }
+  }
 }
 
 async function fetchStatus() {
@@ -294,9 +329,15 @@ async function fetchStatus() {
       throw new Error(`HTTP ${response.status}`);
     }
 
-    const data = await response.json();
+    const rawText = await response.text();
+    const data = JSON.parse(rawText);
     if (!Array.isArray(data)) {
       throw new Error("Format JSON tidak valid");
+    }
+
+    if (rawText !== lastSummaryRaw) {
+      lastSummaryRaw = rawText;
+      fetchUpptimeTimestamp();
     }
 
     updateSummary(data);
