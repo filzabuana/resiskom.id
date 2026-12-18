@@ -168,6 +168,7 @@
     font-size: clamp(1rem, 2vw, 1.25rem);
     font-weight: 700;
     letter-spacing: 0.03em;
+    white-space: nowrap;
   }
 
   .topbar-telemetry {
@@ -262,35 +263,6 @@
     font-family: var(--font-mono);
     font-size: 0.75rem;
     color: var(--text-main);
-  }
-
-  .ctrl-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.375rem;
-    min-block-size: var(--target-size);
-    min-inline-size: var(--target-size);
-    padding-block: 0.45rem;
-    padding-inline: 0.875rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-bright);
-    background-color: var(--cyan-soft);
-    color: var(--cyan);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.15s ease, transform 0.15s ease;
-  }
-
-  .ctrl-btn:hover:not(:disabled) {
-    background-color: rgba(56, 189, 248, 0.24);
-  }
-
-  .ctrl-btn:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
   }
 
   .panel-main {
@@ -641,6 +613,8 @@
     }
 
     .topbar-brand {
+      grid-column: 1 / -1;
+      grid-row: 1;
       gap: 0.625rem;
       min-inline-size: 0;
     }
@@ -656,19 +630,11 @@
     }
 
     .topbar-brand h1 {
-      font-size: clamp(0.95rem, 4vw, 1.125rem);
+      font-size: clamp(0.95rem, 4.2vw, 1.125rem);
     }
 
     .topbar-telemetry {
       display: contents;
-    }
-
-    #refresh-btn {
-      grid-column: 2;
-      grid-row: 1;
-      justify-self: end;
-      padding-block: 0.35rem;
-      padding-inline: 0.7rem;
     }
 
     .telemetry-wave {
@@ -708,33 +674,23 @@
     }
 
     .hud-bar {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.4rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
     }
 
     .hud-stat {
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 0.15rem;
       padding-block: 0.45rem;
-      padding-inline: 0.25rem;
+      padding-inline: 0.75rem;
       min-inline-size: 0;
     }
 
     .hud-label {
-      font-size: 0.5625rem;
-      letter-spacing: 0.03em;
-      line-height: 1.2;
+      font-size: 0.625rem;
+      letter-spacing: 0.04em;
     }
 
     .hud-value {
       font-size: 0.9375rem;
-    }
-
-    .hud-clock {
-      display: none;
     }
 
     .apps-grid {
@@ -799,7 +755,6 @@
 
   @media (prefers-reduced-motion: reduce) {
     .app-card,
-    .ctrl-btn,
     .brand-emblem,
     .pill-dot,
     .badge-dot {

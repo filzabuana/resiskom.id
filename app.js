@@ -47,11 +47,7 @@ const elements = {
   lastUpdated: document.getElementById("last-updated"),
   statTotal: document.getElementById("stat-total"),
   statUp: document.getElementById("stat-up"),
-  statDown: document.getElementById("stat-down"),
-  statUptime: document.getElementById("stat-uptime"),
-  liveClock: document.getElementById("live-clock"),
   appsGrid: document.getElementById("apps-grid"),
-  refreshBtn: document.getElementById("refresh-btn"),
 };
 
 let currentHealthState = "loading";
@@ -79,20 +75,6 @@ function formatDateTime(date = new Date()) {
     minute: "2-digit",
     second: "2-digit",
   }).format(date);
-}
-
-function updateClock() {
-  elements.liveClock.textContent = new Intl.DateTimeFormat("id-ID", {
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-  }).format(new Date());
-}
-
-function parseUptimePercent(uptimeStr) {
-  if (typeof uptimeStr === "number") return uptimeStr;
-  const parsed = Number.parseFloat(String(uptimeStr || "").replace("%", ""));
-  return Number.isFinite(parsed) ? parsed : null;
 }
 
 function createFallbackSvg() {
@@ -280,18 +262,8 @@ function updateSummary(sites) {
   const upCount = sites.filter((s) => normalizeStatus(s.status) === "up").length;
   const downCount = total - upCount;
 
-  const uptimeValues = sites
-    .map((s) => parseUptimePercent(s.uptime))
-    .filter((n) => n !== null);
-  const avgUptime =
-    uptimeValues.length > 0
-      ? `${(uptimeValues.reduce((a, b) => a + b, 0) / uptimeValues.length).toFixed(2)}%`
-      : "—";
-
   elements.statTotal.textContent = String(total);
   elements.statUp.textContent = String(upCount);
-  elements.statDown.textContent = String(downCount);
-  elements.statUptime.textContent = avgUptime;
 
   elements.overallPill.classList.remove("is-loading", "is-up", "is-down", "is-degraded");
 
@@ -313,8 +285,6 @@ function updateSummary(sites) {
 }
 
 async function fetchStatus() {
-  elements.refreshBtn.disabled = true;
-
   try {
     const response = await fetch(`${SUMMARY_URL}?t=${Date.now()}`, {
       cache: "no-store",
@@ -350,8 +320,6 @@ async function fetchStatus() {
       panel.textContent = `Gagal memuat summary.json (${error.message}). Pastikan workflow Upptime sudah berjalan.`;
       elements.appsGrid.replaceChildren(panel);
     }
-  } finally {
-    elements.refreshBtn.disabled = false;
   }
 }
 
@@ -585,10 +553,6 @@ function initPulseCanvas() {
   draw();
 }
 
-elements.refreshBtn.addEventListener("click", fetchStatus);
-
-updateClock();
-setInterval(updateClock, 1000);
 initBackgroundCanvas();
 initPulseCanvas();
 fetchStatus();
