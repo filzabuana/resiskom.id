@@ -6,8 +6,8 @@
   <meta name="description" content="Portal Aplikasi dan Control Panel Layanan Rekayasa Sistem Komputer (Resiskom) FMIPA Untan.">
   <meta name="color-scheme" content="dark">
   <title>Resiskom Portal — Rekayasa Sistem Komputer</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./app.js"></script>
+  <link rel="stylesheet" href="./styles.css?v=2">
+  <script type="module" src="./app.js?v=2"></script>
 </head>
 <body>
   <canvas id="bg-canvas" class="bg-canvas" aria-hidden="true"></canvas>
@@ -46,7 +46,7 @@
     <main class="panel-main">
       <aside class="hud-bar" aria-label="Ringkasan telemetri sistem">
         <div class="hud-stat">
-          <span class="hud-label">NODE TERDAFTAR</span>
+          <span class="hud-label">TERDAFTAR</span>
           <span id="stat-total" class="hud-value">—</span>
         </div>
         <div class="hud-stat">
@@ -58,7 +58,7 @@
       <section class="portal-section" aria-labelledby="portal-heading">
         <h2 id="portal-heading" class="visually-hidden">Daftar Aplikasi Resiskom</h2>
         <div id="apps-grid" class="apps-grid" aria-live="polite">
-          <div class="loading-panel">Memuat node aplikasi Resiskom...</div>
+          <div class="loading-panel">Memuat daftar layanan Resiskom...</div>
         </div>
       </section>
     </main>

@@ -274,11 +274,11 @@ function updateSummary(sites) {
   } else if (downCount === 0) {
     currentHealthState = "up";
     elements.overallPill.classList.add("is-up");
-    elements.overallText.textContent = "SEMUA NODE ONLINE";
+    elements.overallText.textContent = "SEMUA LAYANAN ONLINE";
   } else {
     currentHealthState = "down";
     elements.overallPill.classList.add("is-down");
-    elements.overallText.textContent = `${downCount} NODE GANGGUAN`;
+    elements.overallText.textContent = `${downCount} LAYANAN GANGGUAN`;
   }
 
   elements.lastUpdated.textContent = formatDateTime();
