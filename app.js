@@ -335,10 +335,8 @@ async function fetchStatus() {
       throw new Error("Format JSON tidak valid");
     }
 
-    if (rawText !== lastSummaryRaw) {
-      lastSummaryRaw = rawText;
-      fetchUpptimeTimestamp();
-    }
+    lastSummaryRaw = rawText;
+    fetchUpptimeTimestamp();
 
     updateSummary(data);
     signalWidgets = [];

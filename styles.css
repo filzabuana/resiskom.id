@@ -661,7 +661,7 @@
     }
 
     .meta-label {
-      display: none;
+      font-size: 0.5625rem;
     }
 
     .meta-value {
