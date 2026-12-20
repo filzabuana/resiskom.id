@@ -138,20 +138,17 @@
 
   .brand-icon {
     position: relative;
-    inline-size: 2.75rem;
-    block-size: 2.75rem;
-    border-radius: 10px;
-    background-color: var(--primary);
-    color: #ffffff;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    box-shadow: inset 0 -3px 0 var(--secondary);
   }
 
-  .brand-icon svg {
-    inline-size: 1.375rem;
-    block-size: 1.375rem;
+  .brand-icon img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
   }
 
   .brand-text {
@@ -468,12 +465,6 @@
     .brand-icon {
       inline-size: 1.875rem;
       block-size: 1.875rem;
-      border-radius: 8px;
-    }
-
-    .brand-icon svg {
-      inline-size: 1.05rem;
-      block-size: 1.05rem;
     }
 
     .brand-text h1 {
