@@ -38,11 +38,9 @@ const APP_META = {
     desc: "Informasi jadwal seminar proposal, hasil, dan sidang skripsi.",
     logo: "../logos/jadwal-seminar.webp",
   },
-  "app-resiskom-testing": {
-    desc: "Lingkungan uji coba aplikasi dan integrasi layanan Resiskom.",
-    logo: null,
-  },
 };
+
+const HIDDEN_SLUGS = new Set(["app-resiskom-testing"]);
 
 const elements = {
   bgCanvas: document.getElementById("bg-canvas"),
@@ -339,11 +337,12 @@ async function fetchStatus() {
     lastSummaryRaw = rawText;
     fetchUpptimeTimestamp();
 
-    updateSummary(data);
+    const visibleSites = data.filter((site) => !HIDDEN_SLUGS.has(site.slug));
+    updateSummary(visibleSites);
     signalWidgets = [];
 
     const fragment = document.createDocumentFragment();
-    data.forEach((site, index) => {
+    visibleSites.forEach((site, index) => {
       fragment.append(createAppCard(site, index));
     });
     elements.appsGrid.replaceChildren(fragment);

@@ -38,12 +38,9 @@ const APP_META = {
     logo: "./logos/jadwal-seminar.webp",
     logoLight: true,
   },
-  "app-resiskom-testing": {
-    desc: "Lingkungan uji coba aplikasi dan integrasi layanan Resiskom.",
-    icon: "flask",
-    logo: null,
-  },
 };
+
+const HIDDEN_SLUGS = new Set(["app-resiskom-testing"]);
 
 const FALLBACK_SITES = [
   { name: "Resiskom FMIPA Untan", url: "https://resiskom.fmipa.untan.ac.id", slug: "resiskom-fmipa-untan", status: "unknown" },
@@ -52,7 +49,6 @@ const FALLBACK_SITES = [
   { name: "FAQ Resiskom", url: "https://faq.resiskom.id", slug: "faq-resiskom", status: "unknown" },
   { name: "SIMTA+", url: "https://simta.untan.ac.id", slug: "simta-untan", status: "unknown" },
   { name: "Jadwal Seminar Resiskom", url: "https://jadwalseminar.resiskom.id", slug: "jadwal-seminar-resiskom", status: "unknown" },
-  { name: "App Resiskom (Testing)", url: "https://app.resiskom.id", slug: "app-resiskom-testing", status: "unknown" },
 ];
 
 const ICON_PATHS = {
@@ -240,7 +236,11 @@ async function loadPortal() {
     if (!Array.isArray(data) || data.length === 0) {
       throw new Error("Data kosong");
     }
-    renderSites(data);
+    const visibleSites = data.filter((site) => !HIDDEN_SLUGS.has(site.slug));
+    if (visibleSites.length === 0) {
+      throw new Error("Data kosong");
+    }
+    renderSites(visibleSites);
   } catch {
     renderSites(FALLBACK_SITES);
   }
