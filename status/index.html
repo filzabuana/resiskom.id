@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Portal Aplikasi dan Control Panel Layanan Rekayasa Sistem Komputer (Resiskom) FMIPA Untan.">
+  <meta name="color-scheme" content="dark">
+  <title>Status Layanan — Resiskom</title>
+  <link rel="stylesheet" href="./styles.css?v=3">
+  <script type="module" src="./app.js?v=3"></script>
+</head>
+<body>
+  <canvas id="bg-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+  <div class="shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="6" y="6" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="11" y="11" width="10" height="10" rx="2" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M11 2v4M16 2v4M21 2v4M11 26v4M16 26v4M21 26v4M2 11h4M2 16h4M2 21h4M26 11h4M26 16h4M26 21h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>RESISKOM PORTAL</h1>
+        </div>
+      </div>
+
+      <div class="topbar-telemetry">
+        <div class="telemetry-wave">
+          <canvas id="pulse-canvas" width="140" height="32" aria-hidden="true"></canvas>
+          <div id="overall-pill" class="overall-pill is-loading" aria-live="polite">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span id="overall-text">SINKRONISASI...</span>
+          </div>
+        </div>
+
+        <div class="telemetry-meta">
+          <span class="meta-label">LAST UPDATE</span>
+          <span id="last-updated" class="meta-value">Menghubungkan...</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="panel-main">
+      <aside class="hud-bar" aria-label="Ringkasan telemetri sistem">
+        <div class="hud-stat">
+          <span class="hud-label">TERDAFTAR</span>
+          <span id="stat-total" class="hud-value">—</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">ONLINE</span>
+          <span id="stat-up" class="hud-value is-up">—</span>
+        </div>
+      </aside>
+
+      <section class="portal-section" aria-labelledby="portal-heading">
+        <h2 id="portal-heading" class="visually-hidden">Daftar Aplikasi Resiskom</h2>
+        <div id="apps-grid" class="apps-grid" aria-live="polite">
+          <div class="loading-panel">Memuat daftar layanan Resiskom...</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottombar">
+      <div class="bottombar-left">
+        <span class="mono-tag">SYS://RESISKOM.ID</span>
+        <span>Klik kartu aplikasi untuk membuka layanan di tab baru</span>
+      </div>
+      <div class="bottombar-right">
+        <a href="../">← Portal Utama</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="https://github.com/filzabuana/upptime/issues" target="_blank" rel="noopener noreferrer">
+          Log Insiden ↗
+        </a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="https://github.com/filzabuana/upptime" target="_blank" rel="noopener noreferrer">
+          Telemetry Repo ↗
+        </a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

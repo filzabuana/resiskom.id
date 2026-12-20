@@ -3,80 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Portal Aplikasi dan Control Panel Layanan Rekayasa Sistem Komputer (Resiskom) FMIPA Untan.">
-  <meta name="color-scheme" content="dark">
-  <title>Resiskom Portal — Rekayasa Sistem Komputer</title>
-  <link rel="stylesheet" href="./styles.css?v=3">
-  <script type="module" src="./app.js?v=3"></script>
+  <meta name="description" content="Portal resmi layanan dan aplikasi Program Studi Rekayasa Sistem Komputer (Resiskom) FMIPA Universitas Tanjungpura.">
+  <meta name="theme-color" content="#23376e">
+  <meta name="color-scheme" content="light">
+  <title>Resiskom Portal — Rekayasa Sistem Komputer FMIPA UNTAN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="./styles.css?v=15">
+  <script type="module" src="./app.js?v=6"></script>
 </head>
 <body>
-  <canvas id="bg-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+  <div class="top-accent" aria-hidden="true"></div>
 
-  <div class="shell">
-    <header class="topbar">
-      <div class="topbar-brand">
-        <div class="brand-emblem" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none">
-            <rect x="6" y="6" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.8"/>
-            <rect x="11" y="11" width="10" height="10" rx="2" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M11 2v4M16 2v4M21 2v4M11 26v4M16 26v4M21 26v4M2 11h4M2 16h4M2 21h4M26 11h4M26 16h4M26 21h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <div class="page">
+    <header class="site-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="3"/>
+            <rect x="9" y="9" width="6" height="6" rx="1"/>
+            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/>
           </svg>
         </div>
-        <div>
-          <h1>RESISKOM PORTAL</h1>
+        <div class="brand-text">
+          <h1>Resiskom Portal</h1>
+          <p>Rekayasa Sistem Komputer &bull; FMIPA UNTAN</p>
         </div>
       </div>
 
-      <div class="topbar-telemetry">
-        <div class="telemetry-wave">
-          <canvas id="pulse-canvas" width="140" height="32" aria-hidden="true"></canvas>
-          <div id="overall-pill" class="overall-pill is-loading" aria-live="polite">
-            <span class="pill-dot" aria-hidden="true"></span>
-            <span id="overall-text">SINKRONISASI...</span>
-          </div>
+      <nav class="header-actions" aria-label="Navigasi status layanan">
+        <div id="summary-badge" class="summary-badge" aria-live="polite">
+          <span class="status-dot is-loading" aria-hidden="true"></span>
+          <span id="summary-text">Memeriksa status...</span>
         </div>
-
-        <div class="telemetry-meta">
-          <span class="meta-label">LAST UPDATE</span>
-          <span id="last-updated" class="meta-value">Menghubungkan...</span>
-        </div>
-      </div>
+        <a href="./status/" class="status-link">
+          <span>Status Layanan</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </nav>
     </header>
 
-    <main class="panel-main">
-      <aside class="hud-bar" aria-label="Ringkasan telemetri sistem">
-        <div class="hud-stat">
-          <span class="hud-label">TERDAFTAR</span>
-          <span id="stat-total" class="hud-value">—</span>
-        </div>
-        <div class="hud-stat">
-          <span class="hud-label">ONLINE</span>
-          <span id="stat-up" class="hud-value is-up">—</span>
-        </div>
-      </aside>
+    <main class="main-content">
+      <section class="intro" aria-labelledby="portal-heading">
+        <h2 id="portal-heading">Direktori Layanan &amp; Aplikasi</h2>
+        <p>Akses cepat seluruh layanan akademik, laboratorium, dan informasi Program Studi Rekayasa Sistem Komputer.</p>
+      </section>
 
-      <section class="portal-section" aria-labelledby="portal-heading">
-        <h2 id="portal-heading" class="visually-hidden">Daftar Aplikasi Resiskom</h2>
-        <div id="apps-grid" class="apps-grid" aria-live="polite">
-          <div class="loading-panel">Memuat daftar layanan Resiskom...</div>
+      <section aria-label="Daftar layanan Resiskom">
+        <div id="portal-grid" class="portal-grid" aria-live="polite">
+          <div class="loading-state">Memuat daftar layanan...</div>
         </div>
       </section>
     </main>
 
-    <footer class="bottombar">
-      <div class="bottombar-left">
-        <span class="mono-tag">SYS://RESISKOM.ID</span>
-        <span>Klik kartu aplikasi untuk membuka layanan di tab baru</span>
-      </div>
-      <div class="bottombar-right">
-        <a href="https://github.com/filzabuana/upptime/issues" target="_blank" rel="noopener noreferrer">
-          Log Insiden ↗
-        </a>
-        <span aria-hidden="true">&middot;</span>
-        <a href="https://github.com/filzabuana/upptime" target="_blank" rel="noopener noreferrer">
-          Telemetry Repo ↗
-        </a>
-      </div>
+    <footer class="site-footer">
+      <p>Program Studi Rekayasa Sistem Komputer &bull; FMIPA Universitas Tanjungpura</p>
+      <a href="./status/">Monitor Status Layanan &rarr;</a>
     </footer>
   </div>
 </body>
