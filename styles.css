@@ -317,6 +317,10 @@
     mix-blend-mode: screen;
   }
 
+  .card-icon.has-logo-light {
+    background-color: #ffffff;
+  }
+
   .card-icon svg {
     inline-size: 2.75rem;
     block-size: 2.75rem;

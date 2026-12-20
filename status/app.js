@@ -15,7 +15,7 @@ const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").mat
 const APP_META = {
   "resiskom-fmipa-untan": {
     desc: "Website resmi Jurusan Rekayasa Sistem Komputer FMIPA Untan.",
-    logo: null,
+    logo: "../logos/resiskom-untan.webp",
   },
   "lab-resiskom": {
     desc: "Portal laboratorium praktikum, perangkat keras, dan riset IoT.",
@@ -23,11 +23,11 @@ const APP_META = {
   },
   "layanan-resiskom": {
     desc: "Pusat layanan administrasi, surat, dan kebutuhan akademik mahasiswa.",
-    logo: null,
+    logo: "../logos/layanan-resiskom.webp",
   },
   "faq-resiskom": {
     desc: "Pusat informasi, panduan, dan pertanyaan yang sering diajukan.",
-    logo: null,
+    logo: "../logos/faq-resiskom.webp",
   },
   "simta-untan": {
     name: "SIMTA+",
@@ -36,7 +36,7 @@ const APP_META = {
   },
   "jadwal-seminar-resiskom": {
     desc: "Informasi jadwal seminar proposal, hasil, dan sidang skripsi.",
-    logo: null,
+    logo: "../logos/jadwal-seminar.webp",
   },
   "app-resiskom-testing": {
     desc: "Lingkungan uji coba aplikasi dan integrasi layanan Resiskom.",

@@ -5,7 +5,8 @@ const APP_META = {
   "resiskom-fmipa-untan": {
     desc: "Website resmi Jurusan Rekayasa Sistem Komputer FMIPA Untan.",
     icon: "globe",
-    logo: null,
+    logo: "./logos/resiskom-untan.webp",
+    logoLight: true,
   },
   "lab-resiskom": {
     desc: "Portal laboratorium praktikum, perangkat keras, dan riset IoT.",
@@ -16,12 +17,14 @@ const APP_META = {
   "layanan-resiskom": {
     desc: "Pusat layanan administrasi, surat, dan kebutuhan akademik mahasiswa.",
     icon: "file-text",
-    logo: null,
+    logo: "./logos/layanan-resiskom.webp",
+    logoLight: true,
   },
   "faq-resiskom": {
     desc: "Pusat informasi, panduan, dan pertanyaan yang sering diajukan.",
     icon: "help-circle",
-    logo: null,
+    logo: "./logos/faq-resiskom.webp",
+    logoLight: true,
   },
   "simta-untan": {
     name: "SIMTA+",
@@ -32,7 +35,8 @@ const APP_META = {
   "jadwal-seminar-resiskom": {
     desc: "Informasi jadwal seminar proposal, hasil, dan sidang skripsi.",
     icon: "calendar",
-    logo: null,
+    logo: "./logos/jadwal-seminar.webp",
+    logoLight: true,
   },
   "app-resiskom-testing": {
     desc: "Lingkungan uji coba aplikasi dan integrasi layanan Resiskom.",
@@ -148,13 +152,15 @@ function createPortalCard(site) {
   if (meta.logo) {
     if (meta.logoDark) {
       iconWrap.classList.add("has-logo-dark");
+    } else if (meta.logoLight) {
+      iconWrap.classList.add("has-logo-light");
     }
     const img = document.createElement("img");
     img.src = meta.logo;
-    img.alt = `Ikon ${site.name || site.slug}`;
+    img.alt = `Ikon ${meta.name || site.name || site.slug}`;
     img.loading = "lazy";
     img.addEventListener("error", () => {
-      iconWrap.classList.remove("has-logo-dark");
+      iconWrap.classList.remove("has-logo-dark", "has-logo-light");
       iconWrap.replaceChildren(createIconSvg(meta.icon));
     });
     iconWrap.append(img);
