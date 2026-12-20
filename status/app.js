@@ -30,6 +30,7 @@ const APP_META = {
     logo: null,
   },
   "simta-untan": {
+    name: "SIMTA+",
     desc: "Sistem Informasi Manajemen Tugas Akhir mahasiswa Untan.",
     logo: "../logos/simta.svg",
   },
@@ -203,7 +204,7 @@ function createAppCard(site, index) {
 
   const title = document.createElement("h3");
   title.className = "app-title";
-  title.textContent = site.name || site.slug || "Aplikasi";
+  title.textContent = meta.name || site.name || site.slug || "Aplikasi";
 
   const desc = document.createElement("p");
   desc.className = "app-desc";

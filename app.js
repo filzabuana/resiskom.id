@@ -24,6 +24,7 @@ const APP_META = {
     logo: null,
   },
   "simta-untan": {
+    name: "SIMTA+",
     desc: "Sistem Informasi Manajemen Tugas Akhir mahasiswa Untan.",
     icon: "graduation-cap",
     logo: "./logos/simta.svg",
@@ -45,7 +46,7 @@ const FALLBACK_SITES = [
   { name: "Lab Resiskom", url: "https://lab.resiskom.id", slug: "lab-resiskom", status: "unknown" },
   { name: "Layanan Resiskom", url: "https://layanan.resiskom.id", slug: "layanan-resiskom", status: "unknown" },
   { name: "FAQ Resiskom", url: "https://faq.resiskom.id", slug: "faq-resiskom", status: "unknown" },
-  { name: "SIMTA Untan", url: "https://simta.untan.ac.id", slug: "simta-untan", status: "unknown" },
+  { name: "SIMTA+", url: "https://simta.untan.ac.id", slug: "simta-untan", status: "unknown" },
   { name: "Jadwal Seminar Resiskom", url: "https://jadwalseminar.resiskom.id", slug: "jadwal-seminar-resiskom", status: "unknown" },
   { name: "App Resiskom (Testing)", url: "https://app.resiskom.id", slug: "app-resiskom-testing", status: "unknown" },
 ];
@@ -90,8 +91,9 @@ const ICON_PATHS = {
 };
 
 const portalGrid = document.getElementById("portal-grid");
-const summaryBadge = document.getElementById("summary-badge");
-const summaryText = document.getElementById("summary-text");
+const summaryOnline = document.getElementById("summary-online");
+const summaryOfflineWrap = document.getElementById("summary-offline-wrap");
+const summaryOffline = document.getElementById("summary-offline");
 
 function normalizeStatus(status) {
   const val = String(status || "").toLowerCase();
@@ -176,7 +178,7 @@ function createPortalCard(site) {
 
   const title = document.createElement("h3");
   title.className = "card-title";
-  title.textContent = site.name || site.slug || "Layanan";
+  title.textContent = meta.name || site.name || site.slug || "Layanan";
 
   const desc = document.createElement("p");
   desc.className = "card-desc";
@@ -207,20 +209,16 @@ function renderSites(sites) {
   });
   portalGrid.replaceChildren(fragment);
 
-  const dot = summaryBadge.querySelector(".status-dot");
   const onlineCount = sites.filter((s) => normalizeStatus(s.status) === "online").length;
   const offlineCount = sites.filter((s) => normalizeStatus(s.status) === "offline").length;
   const knownCount = sites.filter((s) => normalizeStatus(s.status) !== "unknown").length;
 
-  dot.className = "status-dot";
-  if (knownCount === 0) {
-    summaryText.textContent = `${sites.length} Layanan`;
-  } else if (offlineCount === 0) {
-    dot.classList.add("is-online");
-    summaryText.textContent = `${onlineCount}/${sites.length} Online`;
+  summaryOnline.textContent = knownCount === 0 ? String(sites.length) : String(onlineCount);
+  if (offlineCount > 0) {
+    summaryOffline.textContent = String(offlineCount);
+    summaryOfflineWrap.hidden = false;
   } else {
-    dot.classList.add("is-degraded");
-    summaryText.textContent = `${onlineCount} Online · ${offlineCount} Offline`;
+    summaryOfflineWrap.hidden = true;
   }
 }
 
