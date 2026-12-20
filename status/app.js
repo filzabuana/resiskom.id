@@ -221,7 +221,8 @@ function createAppCard(site, index) {
   metrics.className = "app-metrics";
 
   const latencyItem = document.createElement("div");
-  latencyItem.className = "metric-item";
+  latencyItem.className = "metric-item has-tip";
+  latencyItem.dataset.tip = "Waktu rata-rata server merespons permintaan HTTP saat dicek oleh monitor (semakin kecil semakin cepat).";
   const latK = document.createElement("span");
   latK.className = "metric-k";
   latK.textContent = "RESPON";
@@ -231,7 +232,8 @@ function createAppCard(site, index) {
   latencyItem.append(latK, latV);
 
   const uptimeItem = document.createElement("div");
-  uptimeItem.className = "metric-item";
+  uptimeItem.className = "metric-item has-tip";
+  uptimeItem.dataset.tip = "Persentase ketersediaan layanan yang berhasil merespons permintaan HTTP tanpa gangguan.";
   const upK = document.createElement("span");
   upK.className = "metric-k";
   upK.textContent = "UPTIME";

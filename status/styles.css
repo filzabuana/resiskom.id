@@ -1,8 +1,13 @@
 @layer reset, base, components, utilities;
 
 @layer reset {
-  html {
+  *,
+  *::before,
+  *::after {
     box-sizing: border-box;
+  }
+
+  html {
     -webkit-text-size-adjust: 100%;
   }
 
@@ -432,7 +437,8 @@
     inline-size: 100%;
     block-size: 100%;
     object-fit: contain;
-    padding: 0.3rem;
+    padding: 0.25rem;
+    display: block;
   }
 
   .app-logo-fallback {
@@ -526,8 +532,48 @@
   }
 
   .metric-item {
+    position: relative;
     display: flex;
     flex-direction: column;
+  }
+
+  .metric-item.has-tip {
+    cursor: help;
+  }
+
+  .metric-item.has-tip .metric-k {
+    text-decoration: underline dotted rgba(127, 149, 176, 0.55);
+    text-underline-offset: 2px;
+  }
+
+  .metric-item.has-tip::after {
+    content: attr(data-tip);
+    position: absolute;
+    inset-block-end: calc(100% + 8px);
+    inset-inline-start: 0;
+    inline-size: max-content;
+    max-inline-size: 13.5rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-bright);
+    background-color: rgba(5, 10, 17, 0.96);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    line-height: 1.35;
+    white-space: normal;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transform: translateY(4px);
+    pointer-events: none;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    z-index: 5;
+  }
+
+  .metric-item.has-tip:hover::after {
+    opacity: 1;
+    transform: translateY(0);
   }
 
   .metric-k {
