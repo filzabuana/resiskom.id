@@ -42,6 +42,24 @@ const APP_META = {
 
 const HIDDEN_SLUGS = new Set(["app-resiskom-testing"]);
 
+const FORCED_OFFLINE_SLUGS = new Set([
+  "layanan-resiskom",
+  "faq-resiskom",
+  "jadwal-seminar-resiskom",
+]);
+
+function applySiteOverrides(site) {
+  if (FORCED_OFFLINE_SLUGS.has(site.slug)) {
+    return {
+      ...site,
+      status: "down",
+      time: null,
+      uptime: null,
+    };
+  }
+  return site;
+}
+
 const elements = {
   bgCanvas: document.getElementById("bg-canvas"),
   pulseCanvas: document.getElementById("pulse-canvas"),
@@ -67,7 +85,7 @@ function normalizeStatus(status) {
 function getStatusLabel(status) {
   if (status === "up") return "ONLINE";
   if (status === "degraded") return "DEGRADED";
-  return "GANGGUAN";
+  return "OFFLINE";
 }
 
 function formatDateTime(date = new Date()) {
@@ -284,7 +302,7 @@ function updateSummary(sites) {
   } else {
     currentHealthState = "down";
     elements.overallPill.classList.add("is-down");
-    elements.overallText.textContent = `${downCount} GANGGUAN`;
+    elements.overallText.textContent = `${downCount} OFFLINE`;
   }
 }
 
@@ -339,7 +357,9 @@ async function fetchStatus() {
     lastSummaryRaw = rawText;
     fetchUpptimeTimestamp();
 
-    const visibleSites = data.filter((site) => !HIDDEN_SLUGS.has(site.slug));
+    const visibleSites = data
+      .filter((site) => !HIDDEN_SLUGS.has(site.slug))
+      .map(applySiteOverrides);
     updateSummary(visibleSites);
     signalWidgets = [];
 

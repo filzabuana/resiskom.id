@@ -42,6 +42,12 @@ const APP_META = {
 
 const HIDDEN_SLUGS = new Set(["app-resiskom-testing"]);
 
+const FORCED_OFFLINE_SLUGS = new Set([
+  "layanan-resiskom",
+  "faq-resiskom",
+  "jadwal-seminar-resiskom",
+]);
+
 const FALLBACK_SITES = [
   { name: "Resiskom FMIPA Untan", url: "https://resiskom.fmipa.untan.ac.id", slug: "resiskom-fmipa-untan", status: "unknown" },
   { name: "Lab Resiskom", url: "https://lab.resiskom.id", slug: "lab-resiskom", status: "unknown" },
@@ -94,6 +100,18 @@ const portalGrid = document.getElementById("portal-grid");
 const summaryOnline = document.getElementById("summary-online");
 const summaryOfflineWrap = document.getElementById("summary-offline-wrap");
 const summaryOffline = document.getElementById("summary-offline");
+
+function applySiteOverrides(site) {
+  if (FORCED_OFFLINE_SLUGS.has(site.slug)) {
+    return {
+      ...site,
+      status: "down",
+      time: null,
+      uptime: null,
+    };
+  }
+  return site;
+}
 
 function normalizeStatus(status) {
   const val = String(status || "").toLowerCase();
@@ -236,13 +254,15 @@ async function loadPortal() {
     if (!Array.isArray(data) || data.length === 0) {
       throw new Error("Data kosong");
     }
-    const visibleSites = data.filter((site) => !HIDDEN_SLUGS.has(site.slug));
+    const visibleSites = data
+      .filter((site) => !HIDDEN_SLUGS.has(site.slug))
+      .map(applySiteOverrides);
     if (visibleSites.length === 0) {
       throw new Error("Data kosong");
     }
     renderSites(visibleSites);
   } catch {
-    renderSites(FALLBACK_SITES);
+    renderSites(FALLBACK_SITES.map(applySiteOverrides));
   }
 }
 
